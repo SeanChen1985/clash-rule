@@ -1,0 +1,486 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: Rule
+log-level: info
+external-controller: :9090
+dns:
+  enabled: true
+  nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+  fallback:
+    - 8.8.8.8
+    - 8.8.4.4
+    - tls://1.0.0.1:853
+    - tls://dns.google:853
+proxies: ~
+
+proxy-groups:
+  - name: 🥏️ OWN自动
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (micro|YZAI)
+    proxies:
+  - name: 🚀 OWN选择
+    type: select
+    include-all: true
+    filter: (micro|YZAI)
+    proxies:
+  - name: 🪁️ IKUN自动
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (香港|日本|美国|台湾|新加坡|英国|阿根廷|俄罗斯|土耳其|韩国|印度|德国|加拿大|澳大利亚|法国|乌克兰)
+    proxies:
+  - name: ⚾ IKUN手动
+    type: select
+    include-all: true
+    filter: (香港|日本|美国|台湾|新加坡|英国|阿根廷|俄罗斯|土耳其|韩国|印度|德国|加拿大|澳大利亚|法国|乌克兰)
+    proxies:
+  - name: 🏀️ ORA
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (micro)
+    proxies:
+  - name: 🥋️ YZAI
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all: true
+    filter: (YZAI)
+    proxies:
+  - name: 💬 Ai平台
+    type: select
+    proxies:
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🏀️ ORA
+      - 🥋️ YZAI
+      - DIRECT
+  - name: 🔄 中转站-代理
+    type: select
+    proxies:
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🏀️ ORA
+      - 🥋️ YZAI
+      - DIRECT
+  - name: 🔛 中转站-直连
+    type: select
+    proxies:
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🏀️ ORA
+      - 🥋️ YZAI
+      - DIRECT
+  - name: 📹 油管视频
+    type: select
+    proxies:
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+      - DIRECT
+  - name: 🌍 国外媒体
+    type: select
+    proxies:
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+      - DIRECT
+  - name: 🌩️ Cloudflare
+    type: select
+    proxies:
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+      - DIRECT
+  - name: 📢 谷歌FCM
+    type: select
+    proxies:
+      - DIRECT
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+  - name: 🏬 GITHUB
+    type: select
+    proxies:
+      - DIRECT
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+  - name: 🏢 MICROSOFT
+    type: select
+    proxies:
+      - DIRECT
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+  - name: 📲 电报消息
+    type: select
+    proxies:
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+      - DIRECT
+  - name: 🍎 苹果服务
+    type: select
+    proxies:
+      - DIRECT
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+  - name: 🎯 全球直连
+    type: select
+    proxies:
+      - DIRECT
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+  - name: 🛑 广告拦截
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+  - name: 🍃 应用净化
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - DIRECT
+      - 🥏️ OWN自动
+      - 🚀 OWN选择
+      - 🪁️ IKUN自动
+      - ⚾ IKUN手动
+
+rules:
+
+  - DOMAIN-SUFFIX,ai.com,💬 Ai平台
+  - DOMAIN-SUFFIX,linux.do,💬 Ai平台
+  - DOMAIN-SUFFIX,anyrouter.top,💬 Ai平台
+  - DOMAIN-SUFFIX,openai.com,💬 Ai平台
+  - DOMAIN-SUFFIX,chatgpt.com,💬 Ai平台
+
+ 
+  - DOMAIN-SUFFIX,pp.ua,🔛 中转站-直连
+  - DOMAIN-SUFFIX,hybgzs.com,🔛 中转站-直连
+  - DOMAIN-SUFFIX,exe.xyz,🔛 中转站-直连
+  - DOMAIN-SUFFIX,fovts.com,🔛 中转站-直连
+  - DOMAIN-SUFFIX,bwen.net,🔛 中转站-直连
+  - DOMAIN-SUFFIX,top,🔛 中转站-直连
+  - DOMAIN-SUFFIX,prism.uno,🔛 中转站-直连
+  - DOMAIN-SUFFIX,abrdns.com,🔛 中转站-直连
+  - DOMAIN-SUFFIX,hxi.me,🔛 中转站-直连
+  - DOMAIN-SUFFIX,fengyeai.chat,🔛 中转站-直连
+  - DOMAIN-SUFFIX,x666.me,🔛 中转站-直连
+  - DOMAIN-SUFFIX,abbb.space,🔛 中转站-直连
+  - DOMAIN-SUFFIX,acmi.run,🔛 中转站-直连
+  - DOMAIN-SUFFIX,925214.xyz,🔛 中转站-直连
+  - DOMAIN-SUFFIX,hotaruapi.top,🔛 中转站-直连
+  - DOMAIN-SUFFIX,muyuan.do,🔛 中转站-直连
+  
+  - DOMAIN-SUFFIX,sakuradori.dpdns.org,🔄 中转站-代理
+  - DOMAIN-SUFFIX,jiuuij.de5.net,🔄 中转站-代理
+  - DOMAIN-SUFFIX,cnlion.qzz.io,🔄 中转站-代理
+  - DOMAIN-SUFFIX,ldcstore.com,🔄 中转站-代理
+  - DOMAIN-SUFFIX,wdyu.eu.cc,🔄 中转站-代理
+  - DOMAIN-SUFFIX,zhenhaoji.qzz.io,🔄 中转站-代理
+  - DOMAIN-SUFFIX,landppt.com,🔄 中转站-代理
+  - DOMAIN-SUFFIX,crvesoft.top,🔄 中转站-代理
+  - DOMAIN-SUFFIX,weyolo.com,🔄 中转站-代理
+  - DOMAIN-SUFFIX,52pokemon.cc,🔄 中转站-代理
+  - DOMAIN-SUFFIX,us.ci,🔄 中转站-代理
+  - DOMAIN-SUFFIX,daiju.live.ci,🔄 中转站-代理
+  - DOMAIN-SUFFIX,dev88.tech,🔄 中转站-代理
+  
+  - DOMAIN-KEYWORD,cloudflare,🌩️ Cloudflare
+  - DOMAIN-SUFFIX,miujy.dpdns.org,🌩️ Cloudflare
+
+  - DOMAIN-SUFFIX,githubusercontent.com,🏬 GITHUB
+  - GEOSITE,github,🏬 GITHUB
+ 
+  - DOMAIN-SUFFIX,jsdeliver.net,DIRECT
+  - DOMAIN-SUFFIX,npmjs.org,DIRECT
+  - DOMAIN-SUFFIX,landppt.com,DIRECT
+  
+  - DOMAIN-KEYWORD,copilot,🏀️ ORA
+  - DOMAIN-SUFFIX,claude.ai,🏀️ ORA
+  - DOMAIN-SUFFIX,anthropic.com,🏀️ ORA
+  - DOMAIN-KEYWORD,claude,🏀️ ORA
+  - DOMAIN-KEYWORD,anthropic,🏀️ ORA
+  - DOMAIN-SUFFIX,google.com,🏀️ ORA
+  - DOMAIN-SUFFIX,google.cn,🏀️ ORA
+  - DOMAIN-SUFFIX,googleapis.com,🏀️ ORA
+  - DOMAIN-SUFFIX,googlesyndication.com,🏀️ ORA
+  - DOMAIN-SUFFIX,googleadservices.com,🏀️ ORA
+  - DOMAIN-SUFFIX,google-analytics.com,🏀️ ORA
+  - DOMAIN-SUFFIX,googletagmanager.com,🏀️ ORA
+  - DOMAIN-KEYWORD,gmail,🏀️ ORA
+  - DOMAIN-KEYWORD,google,🏀️ ORA
+  - DOMAIN-KEYWORD,gstatic,🏀️ ORA
+  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🏀️ ORA
+  
+  - DOMAIN-KEYWORD,youtube,📹 油管视频
+  - DOMAIN-SUFFIX,youtu.be,📹 油管视频
+  - DOMAIN-SUFFIX,youtube-nocookie.com,📹 油管视频
+  - DOMAIN-SUFFIX,youtube.com,📹 油管视频
+  - DOMAIN-SUFFIX,yt.be,📹 油管视频
+  - DOMAIN-SUFFIX,ytimg.com,📹 油管视频
+  - DOMAIN-SUFFIX,youtubecn.com,📹 油管视频
+  - DOMAIN-SUFFIX,youtubeeducation.com,📹 油管视频
+  - DOMAIN-SUFFIX,youtubegaming.com,📹 油管视频
+  - DOMAIN-SUFFIX,youtubekids.com,📹 油管视频
+  - DOMAIN-SUFFIX,youversion.com,📹 油管视频
+  - DOMAIN-SUFFIX,youwin.com,📹 油管视频
+  - DOMAIN-SUFFIX,youxu.info,📹 油管视频
+  - DOMAIN-SUFFIX,yt.be,📹 油管视频
+  - DOMAIN-SUFFIX,ytht.net,📹 油管视频
+  - DOMAIN-SUFFIX,ytimg.com,📹 油管视频
+  - DOMAIN-SUFFIX,ytn.co.kr,📹 油管视频
+  
+  - DOMAIN-SUFFIX,exhentai.org,⚾ IKUN手动
+  - DOMAIN-SUFFIX,e-hentai.org,⚾ IKUN手动
+  - DOMAIN-SUFFIX,ehgt.org,⚾ IKUN手动
+  - DOMAIN-SUFFIX,forums.e-hentai.org,⚾ IKUN手动
+  
+  - GEOSITE,bing,🏢 MICROSOFT
+  - GEOSITE,microsoft,🏢 MICROSOFT
+  - GEOSITE,microsoft-dev,🏢 MICROSOFT
+  - GEOSITE,microsoft-pki,🏢 MICROSOFT
+
+  - RULE-SET,LocalAreaNetwork,🎯 全球直连
+  - RULE-SET,UnBan,🎯 全球直连
+  - RULE-SET,BanAD,🛑 广告拦截
+  - RULE-SET,BanProgramAD,🍃 应用净化
+  - RULE-SET,GoogleFCM,📢 谷歌FCM
+  - RULE-SET,GoogleCN,🎯 全球直连
+  - RULE-SET,SteamCN,🎯 全球直连
+  - RULE-SET,Apple,🍎 苹果服务
+  - RULE-SET,Telegram,📲 电报消息
+  - RULE-SET,AI,💬 Ai平台
+  - RULE-SET,OpenAi,💬 Ai平台
+  - RULE-SET,YouTube,📹 油管视频
+  - RULE-SET,ProxyMedia,🌍 国外媒体
+  - RULE-SET,ProxyGFWlist,🌍 国外媒体
+  - RULE-SET,ChinaDomain,🎯 全球直连
+  - RULE-SET,ChinaCompanyIp,🎯 全球直连
+  - RULE-SET,Download,🎯 全球直连
+  - GEOIP,CN,🎯 全球直连
+  - MATCH,🐟 漏网之鱼
+
+rule-providers:
+  LocalAreaNetwork:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    format: text
+    path: ./providers/LocalAreaNetwork.txt
+    interval: 86400
+  UnBan:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list
+    format: text
+    path: ./providers/UnBan.txt
+    interval: 86400
+  BanAD:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
+    format: text
+    path: ./providers/BanAD.txt
+    interval: 86400
+  BanProgramAD:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list
+    format: text
+    path: ./providers/BanProgramAD.txt
+    interval: 86400
+  GoogleFCM:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
+    format: text
+    path: ./providers/GoogleFCM.txt
+    interval: 86400
+  GoogleCN:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list
+    format: text
+    path: ./providers/GoogleCN.txt
+    interval: 86400
+  SteamCN:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    format: text
+    path: ./providers/SteamCN.txt
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+    format: text
+    path: ./providers/Apple.txt
+    interval: 86400
+  Telegram:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list
+    format: text
+    path: ./providers/Telegram.txt
+    interval: 86400
+  AI:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list
+    format: text
+    path: ./providers/AI.txt
+    interval: 86400
+  OpenAi:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list
+    format: text
+    path: ./providers/OpenAi.txt
+    interval: 86400
+  NetEaseMusic:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/NetEaseMusic.list
+    format: text
+    path: ./providers/NetEaseMusic.txt
+    interval: 86400
+  Epic:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Epic.list
+    format: text
+    path: ./providers/Epic.txt
+    interval: 86400
+  Origin:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Origin.list
+    format: text
+    path: ./providers/Origin.txt
+    interval: 86400
+  Sony:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Sony.list
+    format: text
+    path: ./providers/Sony.txt
+    interval: 86400
+  Steam:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list
+    format: text
+    path: ./providers/Steam.txt
+    interval: 86400
+  Nintendo:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Nintendo.list
+    format: text
+    path: ./providers/Nintendo.txt
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list
+    format: text
+    path: ./providers/YouTube.txt
+    interval: 86400
+  Netflix:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list
+    format: text
+    path: ./providers/Netflix.txt
+    interval: 86400
+  Bahamut:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bahamut.list
+    format: text
+    path: ./providers/Bahamut.txt
+    interval: 86400
+  BilibiliHMT:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list
+    format: text
+    path: ./providers/BilibiliHMT.txt
+    interval: 86400
+  Bilibili:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list
+    format: text
+    path: ./providers/Bilibili.txt
+    interval: 86400
+  ChinaMedia:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list
+    format: text
+    path: ./providers/ChinaMedia.txt
+    interval: 86400
+  ProxyMedia:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list
+    format: text
+    path: ./providers/ProxyMedia.txt
+    interval: 86400
+  ProxyGFWlist:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
+    format: text
+    path: ./providers/ProxyGFWlist.txt
+    interval: 86400
+  ChinaDomain:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
+    format: text
+    path: ./providers/ChinaDomain.txt
+    interval: 86400
+  ChinaCompanyIp:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    format: text
+    path: ./providers/ChinaCompanyIp.txt
+    interval: 86400
+  Download:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
+    format: text
+    path: ./providers/Download.txt
+    interval: 86400
