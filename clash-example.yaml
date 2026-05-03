@@ -186,7 +186,6 @@ rules:
   - DOMAIN-SUFFIX,exe.xyz,🔛 中转站-直连
   - DOMAIN-SUFFIX,fovts.com,🔛 中转站-直连
   - DOMAIN-SUFFIX,bwen.net,🔛 中转站-直连
-  - DOMAIN-SUFFIX,top,🔛 中转站-直连
   - DOMAIN-SUFFIX,prism.uno,🔛 中转站-直连
   - DOMAIN-SUFFIX,abrdns.com,🔛 中转站-直连
   - DOMAIN-SUFFIX,hxi.me,🔛 中转站-直连
@@ -197,7 +196,8 @@ rules:
   - DOMAIN-SUFFIX,925214.xyz,🔛 中转站-直连
   - DOMAIN-SUFFIX,hotaruapi.top,🔛 中转站-直连
   - DOMAIN-SUFFIX,muyuan.do,🔛 中转站-直连
-  
+  - DOMAIN-SUFFIX,xn--chy-js0fk50c.top,🔛 中转站-直连
+      
   - DOMAIN-SUFFIX,sakuradori.dpdns.org,🔄 中转站-代理
   - DOMAIN-SUFFIX,jiuuij.de5.net,🔄 中转站-代理
   - DOMAIN-SUFFIX,cnlion.qzz.io,🔄 中转站-代理
@@ -211,6 +211,7 @@ rules:
   - DOMAIN-SUFFIX,us.ci,🔄 中转站-代理
   - DOMAIN-SUFFIX,daiju.live.ci,🔄 中转站-代理
   - DOMAIN-SUFFIX,dev88.tech,🔄 中转站-代理
+  - DOMAIN-SUFFIX,crvesoft.top,🔄 中转站-代理
   
   - DOMAIN-KEYWORD,cloudflare,🌩️ Cloudflare
   - DOMAIN-SUFFIX,miujy.dpdns.org,🌩️ Cloudflare
